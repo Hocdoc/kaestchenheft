@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kästchenheft: Spielehefte zum Ausdrucken</title>
+<meta name="description" content="Stell Schiffe versenken, Bingo, Wortsuche, Labyrinth und Käsekästchen zu einem eigenen Spieleheft zusammen und druck es als PDF aus. Kostenlos und ohne Anmeldung.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f3c6cf">
+<link rel="icon" href="bilder/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/PlaywriteAT-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stil.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="seitenkopf">
+  <p class="marke">Kästchenheft</p>
+  <a href="impressum.html">Impressum und Datenschutz</a>
+</header>
+
+<main>
+  <section class="werkbank" aria-labelledby="ueberschrift">
+    <h1 id="ueberschrift">Stell dein Spieleheft zusammen und druck es aus</h1>
+
+    <div class="etikett">
+      <label for="titel">Was steht auf dem Heft?</label>
+      <input id="titel" type="text" maxlength="40" value="Emmas Reiseheft" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="vorlagen">
+      <p id="vorlagentext">Mit einem fertigen Heft anfangen:</p>
+      <div id="vorlagen" role="group" aria-labelledby="vorlagentext"></div>
+    </div>
+
+    <div class="papier">
+      <h2>Im Heft</h2>
+      <ol id="spiele"></ol>
+      <p id="leer" hidden>Noch kein Spiel im Heft. Such dir unten eines aus.</p>
+      <button type="button" id="zurueck" class="leise" hidden></button>
+
+      <h2>Spiel hinzufügen</h2>
+      <ul id="hinzufuegen"></ul>
+
+      <h2>Ausstattung</h2>
+      <div class="haken"><input type="checkbox" id="deckblatt" checked><label for="deckblatt">Deckblatt mit Etikett</label></div>
+      <div class="haken"><input type="checkbox" id="loesungen" checked><label for="loesungen">Lösungen am Ende</label></div>
+      <div class="haken"><input type="checkbox" id="farbe"><label for="farbe">In Farbe drucken (sonst tintensparend schwarz-weiß)</label></div>
+    </div>
+    <noscript><p class="papier">Zum Zusammenstellen braucht diese Seite JavaScript.</p></noscript>
+  </section>
+
+  <section class="vorschau" id="vorschau" aria-labelledby="vorschautitel">
+    <div class="vorschaukopf">
+      <h2 id="vorschautitel">Vorschau</h2>
+      <span id="seitenzahl">8 Seiten</span>
+    </div>
+    <div id="laden" hidden>
+      <label for="ladebalken">Druckwerkstatt wird geladen (einmalig rund 11 MB)</label>
+      <progress id="ladebalken" max="1" value="0"></progress>
+    </div>
+    <div id="blattrahmen" tabindex="0" role="region" aria-label="Seiten des Hefts">
+      <div id="startbild">
+        <img src="bilder/start-1.svg" width="595" height="842" alt="Deckblatt mit der Aufschrift Emmas Reiseheft">
+        <img src="bilder/start-2.svg" width="595" height="842" alt="Blatt mit einem Labyrinth" loading="lazy">
+        <img src="bilder/start-3.svg" width="595" height="842" alt="Blatt mit einer Wortsuche" loading="lazy">
+        <p>Das sind die ersten drei Seiten. Sobald du etwas änderst, siehst du hier das ganze Heft.</p>
+      </div>
+      <div id="blaetter"></div>
+    </div>
+  </section>
+</main>
+
+<div class="leiste">
+  <p id="status" role="status"></p>
+  <a class="zurvorschau" href="#vorschau">Vorschau</a>
+  <button type="button" id="teilen" class="leise">Link kopieren</button>
+  <button type="button" id="pdf" class="haupt">PDF herunterladen</button>
+</div>
+</body>
+</html>

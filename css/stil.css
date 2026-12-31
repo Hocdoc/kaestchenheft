@@ -1,0 +1,132 @@
+@font-face { font-family: "Heftschrift"; src: url("../fonts/Heftschrift-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Heftschrift"; font-weight: 700; src: url("../fonts/Heftschrift-Bold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AT"; src: url("../fonts/PlaywriteAT-Regular.woff2") format("woff2"); font-display: swap; }
+
+/* Rosa Löschblatt, blaue Tinte, Karopapier und der rote Rand aus dem Schulheft */
+:root {
+  --loeschblatt: #f3c6cf;
+  --loeschblatt-hell: #fae3e8;
+  --papier: #fff;
+  --tinte: #1d2c8f;
+  --text: #171f4d;
+  --karo: #d5e1f5;
+  --rand: #6b77b8;
+  --rot: #b81226;
+  --schreibschrift: "Playwrite AT", cursive;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--loeschblatt); scroll-padding-block: 1rem 6rem; }
+body { margin: 0; font: 1.0625rem/1.5 "Heftschrift", "Trebuchet MS", sans-serif; color: var(--text); padding-bottom: 5.5rem; }
+h1, h2, p, ol, ul, fieldset { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+a { color: var(--tinte); text-underline-offset: .2em; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--tinte); outline-offset: 2px; }
+
+.seitenkopf { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; justify-content: space-between; align-items: center; max-width: 78rem; margin: auto; padding: 1rem 1.25rem .5rem; }
+.marke { font: 1.35rem/1.8 var(--schreibschrift); color: var(--tinte); }
+.seitenkopf a { font-size: .95rem; padding-block: .6rem; }
+
+main { max-width: 78rem; margin: auto; padding: .5rem 1.25rem 2rem; display: grid; gap: 2.5rem; }
+h1 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; max-width: 18ch; margin-block-end: 1.5rem; }
+h2 { font-size: 1.2rem; line-height: 1.3; }
+
+/* Das Heftetikett: hier schreibt man den Titel direkt auf das Heft */
+.etikett { background: var(--papier); border: 3px solid var(--tinte); border-radius: 18px; padding: 1rem 1.5rem 1.6rem; box-shadow: inset 0 0 0 5px var(--papier), inset 0 0 0 6px var(--tinte); }
+.etikett label { font-size: .95rem; }
+.etikett input { display: block; width: 100%; font: clamp(1.35rem, 1rem + 1.6vw, 1.9rem)/2 var(--schreibschrift); color: var(--tinte); background: none; border: 0; border-bottom: 2px solid var(--tinte); border-radius: 0; padding: 0 .1em; text-align: center; }
+.etikett input:focus-visible { outline-offset: 4px; }
+
+.vorlagen { margin-block: 1.25rem; }
+.vorlagen > div { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .4rem; }
+
+.papier { background: linear-gradient(90deg, transparent 3.6rem, #e58d9b 3.6rem calc(3.6rem + 1.5px), transparent 0) var(--papier); padding: 1.5rem 1.25rem 1.75rem 4.6rem; }
+.papier h2 { margin-block: 2rem .6rem; }
+.papier h2:first-child { margin-block-start: 0; }
+
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .4; }
+.haupt { background: var(--tinte); color: #fff; font-weight: 700; border: 2px solid var(--tinte); border-radius: 6px; padding: .6rem 1.3rem; min-height: 48px; }
+.haupt:hover:not(:disabled) { background: #121d68; }
+.leise { background: var(--papier); color: var(--tinte); border: 1.5px solid var(--tinte); border-radius: 6px; padding: .45rem .95rem; min-height: 44px; }
+.leise:hover { background: var(--loeschblatt-hell); }
+
+#spiele > li { position: relative; border-block-end: 1px solid var(--karo); }
+.symbol { color: var(--tinte); display: block; flex: none; }
+.symbol svg { display: block; }
+#spiele .symbol { position: absolute; left: -3.7rem; top: .65rem; }
+.spielkopf { display: flex; align-items: center; gap: .15rem; }
+.spielname { flex: 1; min-width: 0; text-align: start; font-weight: 700; background: none; border: 0; padding: .7rem 0; min-height: 48px; overflow-wrap: anywhere; }
+.spielname::after { content: "Anpassen"; font-weight: 400; font-size: .9rem; color: var(--tinte); text-decoration: underline; text-underline-offset: .2em; margin-inline-start: .7rem; }
+.spielname[aria-expanded="true"]::after { content: "Schließen"; }
+.klein { width: 40px; height: 44px; flex: none; border: 0; background: none; border-radius: 6px; color: var(--tinte); font-size: 1.2rem; line-height: 1; }
+.klein:hover:not(:disabled) { background: var(--loeschblatt-hell); }
+.fehler:not(:empty) { color: var(--rot); font-weight: 700; padding-block-end: .7rem; }
+.hinweis:not(:empty) { font-size: .95rem; padding-block-end: .7rem; overflow-wrap: anywhere; }
+
+#spiele form { display: grid; gap: 1.1rem; padding-block: .4rem 1.5rem; justify-items: start; }
+.feld { width: 100%; }
+.feld > label, legend { display: block; padding: 0; margin-block-end: .25rem; }
+.feld input, .feld textarea, select { width: 100%; min-height: 46px; padding: .5rem .7rem; background: var(--papier); border: 1.5px solid var(--rand); border-radius: 4px; }
+.feld textarea { resize: vertical; line-height: 1.6; }
+[aria-invalid="true"] { border-color: var(--rot) !important; border-width: 2.5px !important; }
+.feld.zahl input { width: 6rem; }
+.zeile { display: flex; gap: .5rem; }
+.zeile select { flex: 1; min-width: 0; }
+.gruppe { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+.gruppe .feld { width: auto; }
+.gruppe .feld.zahl input { width: 4.4rem; }
+.hilfe { font-size: .92rem; margin-block-start: .3rem; }
+
+.knoepfe { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+.knoepfe span, .haken { display: flex; align-items: center; gap: .5rem; }
+.knoepfe label, .haken label { padding-block: .55rem; }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--tinte); width: 1.2rem; height: 1.2rem; margin: 0; flex: none; }
+
+#hinzufuegen button { position: relative; width: 100%; text-align: start; background: none; border: 0; border-block-end: 1px solid var(--karo); padding: .6rem 0; min-height: 48px; }
+#hinzufuegen .symbol { position: absolute; left: -3.7rem; top: .9rem; }
+#hinzufuegen strong { display: block; color: var(--tinte); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+#hinzufuegen strong + span { font-size: .95rem; }
+#hinzufuegen button:hover strong { text-decoration-thickness: 2.5px; }
+#leer { padding-block: .5rem 1rem; }
+#zurueck { margin-block-start: .8rem; }
+
+.vorschaukopf { display: flex; justify-content: space-between; align-items: baseline; margin-block-end: .75rem; }
+#laden { margin-block-end: 1rem; }
+progress { display: block; width: 100%; height: .8rem; margin-block-start: .3rem; accent-color: var(--tinte); }
+#startbild { display: grid; gap: 20px; }
+#startbild img { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 1px 0 #d58f9c, 0 6px 14px -8px #7a2a3a; }
+#startbild p { max-width: 45ch; }
+
+.leiste { position: fixed; inset: auto 0 0; background: var(--papier); border-block-start: 2px solid var(--tinte); display: flex; flex-wrap: wrap; gap: .5rem .6rem; align-items: center; justify-content: flex-end; padding: .6rem max(1.25rem, calc((100vw - 78rem) / 2 + 1.25rem)) calc(.6rem + env(safe-area-inset-bottom)); }
+#status { flex: 1 1 18rem; font-size: .98rem; }
+#status:empty { position: absolute; }
+.zurvorschau { padding: .6rem .4rem; margin-inline-end: auto; }
+
+@media (min-width: 900px) {
+  main { grid-template-columns: minmax(0, 31rem) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  .vorschau { position: sticky; top: 1rem; }
+  #blattrahmen { max-height: calc(100vh - 9.5rem); overflow-y: auto; padding: 4px 14px 24px 4px; scrollbar-color: var(--tinte) transparent; }
+  .zurvorschau { display: none; }
+}
+@media (max-width: 480px) {
+  .papier { padding-inline: 3.9rem 1rem; background-image: linear-gradient(90deg, transparent 3.1rem, #e58d9b 3.1rem calc(3.1rem + 1.5px), transparent 0); }
+  #spiele .symbol, #hinzufuegen .symbol { left: -3.35rem; }
+  .klein { width: 34px; }
+  .spielname::after { display: block; margin: 0; }
+  .leiste { padding-inline: .75rem; gap: .4rem .3rem; font-size: .86rem; }
+  .leiste .zurvorschau { padding-inline: 0; }
+  .leiste button { padding-inline: .5rem; }
+  #status:not(:empty) { flex-basis: 100%; }
+}
+
+/* Impressum */
+.textseite { max-width: 42rem; display: block; }
+.textseite h1 { max-width: none; }
+.textseite h2 { margin-block: 1.75rem .4rem; }
+.textseite p + p { margin-block-start: .7rem; }
+.textseite address { font-style: normal; margin-block-end: .7rem; }
+.textseite .papier { padding-block: 2rem; }
