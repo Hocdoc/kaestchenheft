@@ -1,7 +1,9 @@
 # Kästchenheft
 
-Spielehefte zum Ausdrucken: Schiffe versenken, Käsekästchen, Vier in einer Reihe, Bingo, Wortsuche und Labyrinth
-zusammenstellen und als PDF herunterladen. Rein statisch, gesetzt mit Typst im Browser.
+Spielehefte zum Ausdrucken zusammenstellen und als PDF herunterladen. Zum Spielen: Schiffe versenken,
+Käsekästchen, Vier und Fünf in einer Reihe, Tic-Tac-Toe, Stadt-Land-Fluss, Galgenmännchen, Punkteblatt
+und Bingo. Rätsel mit Lösung: Wortsuche, Labyrinth, Kreuzworträtsel, Sudoku, Nonogramm, Futoshiki,
+Kreuz-Kreis-Rätsel, Geheimschrift und Buchstabensalat. Rein statisch, gesetzt mit Typst im Browser.
 „Kästchenheft“ ist ein Arbeitstitel.
 
 ## Lokal starten
@@ -24,6 +26,7 @@ wählen. Es gibt keinen Build-Schritt.
 | --- | --- |
 | `js/spiele.js` | Formularfelder, Startwerte, Vorlagen und fertige Hefte |
 | `js/generatoren.js` | Bingo, Wortsuche und Labyrinth berechnen |
+| `js/raetsel.js` | Kreuzworträtsel, Sudoku, Nonogramm und die übrigen Rätsel berechnen |
 | `typst/heft.typ` | Druckvorlage aller Spiele |
 | `js/satz.js`, `js/satz-worker.js` | Typst laden und ausführen |
 | `js/app.js` | Oberfläche |
@@ -39,5 +42,5 @@ Original, deshalb die Umbenennung.
 
 ## Tests
 
-    node --test test/test.mjs
+    node --test test/test.mjs test/raetsel.mjs
     node test/startbilder.mjs   # nach Änderungen an heft.typ oder am Reiseheft

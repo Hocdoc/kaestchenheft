@@ -23,7 +23,7 @@ export function mischen(liste, r) {
 const EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200D\uFE0F]/gu;
 export const saeubern = (s) => s.normalize("NFC").replace(EMOJI, "").replace(/\s+/g, " ").trim();
 const eindeutig = (l) => [...new Set(l)];
-const zeilen = (text) => eindeutig(text.split("\n").map(saeubern).filter(Boolean));
+export const zeilen = (text) => eindeutig(text.split("\n").map(saeubern).filter(Boolean));
 
 // ---------- Bingo ----------
 export function bingo({ eintraege, groesse, karten, mitte, seed }) {

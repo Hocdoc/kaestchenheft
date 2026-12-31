@@ -174,7 +174,7 @@ function vorlagenWahl(def, spiel) {
       const bekannt = Object.values(liste).some((l) => l.join("\n") === alt) || !alt.trim();
       if (!bekannt && !confirm("Deine eigene Liste wird durch die Vorlage ersetzt. Fortfahren?")) return;
       spiel[name] = liste[wahl.value].join("\n");
-      spiel.titel = spiel.art === "bingo" ? `${wahl.value}-Bingo` : `Wortsuche: ${wahl.value}`;
+      if (def.vorlagen.titel) spiel.titel = def.vorlagen.titel(wahl.value);
       listeZeigen();
       geaendert();
       document.querySelector("#spiele .offen textarea")?.focus();
@@ -187,9 +187,21 @@ const SYMBOLE = {
   schiffe: '<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/><path d="M4.5 12h15" stroke-width="4" stroke-linecap="round"/>',
   kaestchen: '<path d="M4 4h8v8H4zM12 12h8M12 12v8"/><g fill="currentColor"><circle cx="4" cy="4" r="1.8"/><circle cx="12" cy="4" r="1.8"/><circle cx="20" cy="4" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="20" cy="12" r="1.8"/><circle cx="4" cy="20" r="1.8"/><circle cx="12" cy="20" r="1.8"/><circle cx="20" cy="20" r="1.8"/></g>',
   vier: '<path d="M3 3v18h18V3M9 3v18M15 3v18M3 9h18M3 15h18"/><g fill="currentColor"><circle cx="6" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="18" r="1.8"/></g>',
+  fuenf: '<path d="M3 3h18v18H3zM7.500 3v18M12 3v18M16.500 3v18M3 7.500h18M3 12h18M3 16.500h18" stroke-width="1"/><path d="m4 20 16-16" stroke-width="2.6" stroke-linecap="round"/>',
+  tictactoe: '<path d="M9 3v18M15 3v18M3 9h18M3 15h18M4 4l3 3M7 4 4 7"/><circle cx="12" cy="12" r="1.8"/>',
+  stadtland: '<path d="M3 4h18v16H3zM3 9h18M9 4v16M15 4v16"/><path d="M5 6.500h2M11 6.500h2M17 6.500h2" stroke-width="2"/>',
+  galgen: '<path d="M3 21h10M6 21V3h10v4" stroke-linecap="round"/><circle cx="16" cy="9" r="2"/><path d="M16 11v5M13 13h6M16 16l-2.500 4M16 16l2.500 4" stroke-linecap="round"/>',
+  punkte: '<rect x="3" y="3" width="18" height="18" rx="3"/><g fill="currentColor" stroke="none"><circle cx="8" cy="8" r="1.7"/><circle cx="16" cy="8" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="8" cy="16" r="1.7"/><circle cx="16" cy="16" r="1.7"/></g>',
   bingo: '<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/><path d="m4.5 4.5 15 15" stroke-width="2.6" stroke-linecap="round"/>',
   wortsuche: '<path d="M4 8h1M9.500 8h1M15 8h1M20 8h0M4 16h1M9.500 16h1M15 16h1M20 16h0" stroke-width="2.6" stroke-linecap="round"/><rect x="1.500" y="4.500" width="18" height="7" rx="3.500"/>',
   labyrinth: '<path d="M7 3h14v18M17 21H3V3M7 3v10h6V7h4v10H7" stroke-linecap="round"/>',
+  kreuzwort: '<path d="M3 9h18v6H3zM9 3h6v18H9zM9 9v6M15 9v6"/>',
+  sudoku: '<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/><text x="6" y="8.300" font-size="6.500" text-anchor="middle" fill="currentColor" stroke="none">1</text><text x="12" y="14.300" font-size="6.500" text-anchor="middle" fill="currentColor" stroke="none">2</text><text x="18" y="20.300" font-size="6.500" text-anchor="middle" fill="currentColor" stroke="none">3</text>',
+  nonogramm: '<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/><path d="M9 3h6v6H9zM3 9h18v6H3z" fill="currentColor"/>',
+  futoshiki: '<path d="M2.500 8h6v8h-6zM15.500 8h6v8h-6zM13.500 9.500 10.500 12l3 2.500"/>',
+  kreuzkreis: '<path d="M3 3h18v18H3zM12 3v18M3 12h18M5.500 5.500l4 4M9.500 5.500l-4 4M14.500 14.500l4 4M18.500 14.500l-4 4"/><circle cx="16.500" cy="7.500" r="2.200"/><circle cx="7.500" cy="16.500" r="2.200"/>',
+  geheim: '<path d="M3 4v6h6M15 4v6h6M12 14l4 7 4-7M3 14h6v6"/><g fill="currentColor" stroke="none"><circle cx="6.500" cy="6.500" r="1.400"/><circle cx="16" cy="15.500" r="1.400"/></g>',
+  salat: '<path d="M3 13h18a9 8 0 0 1-18 0zM6 10l2-6 2 6M7 8h2M14 4v6M14 4h2a1.500 1.500 0 0 1 0 3h-2 2.500a1.500 1.500 0 0 1 0 3H14" stroke-linejoin="round"/>',
 };
 function symbol(art) {
   const s = el("span", { className: "symbol" });
@@ -275,8 +287,14 @@ function alles() {
 $("titel").oninput = (e) => { heft.titel = e.target.value; geaendert({ fertig: false }); };
 for (const k of ["deckblatt", "loesungen", "farbe"]) $(k).onchange = (e) => { heft[k] = e.target.checked; geaendert({ sofort: true }); };
 
+const gruppen = {};
+for (const [id, name] of [["spiel", "Zum Spielen"], ["raetsel", "Rätsel mit Lösung"]]) {
+  gruppen[id] = el("ul");
+  gruppen[id].setAttribute("aria-label", name);
+  $("hinzufuegen").append(el("h3", { textContent: name }), gruppen[id]);
+}
 for (const [art, def] of Object.entries(SPIELE)) {
-  $("hinzufuegen").append(el("li", {}, el("button", {
+  gruppen[def.gruppe].append(el("li", {}, el("button", {
     type: "button",
     onclick: () => {
       if (heft.spiele.length >= 20) return melden("Mehr als 20 Spiele passen nicht in ein Heft. Entferne zuerst eines.");

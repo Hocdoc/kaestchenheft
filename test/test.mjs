@@ -81,6 +81,9 @@ test("Satz: Seitenzahl stimmt für jede Einstellung, kein Spiel läuft auf eine 
     if (art === "wortsuche") werte.woerter = woerter;
     if (art === "schiffe") Object.assign(werte, { s5: 1, s4: 1, s3: 1, s2: 1 });
     if (art === "kaestchen" || art === "vier") Object.assign(werte, { a: "M".repeat(16), b: "W".repeat(16) });
+    if (art === "stadtland") werte.kategorien = woerter;
+    if (art === "punkte") Object.assign(werte, { spalten: 8, namen: Array.from({ length: 8 }, (_, i) => i + "W".repeat(19)).join("\n") });
+    if (["sudoku", "futoshiki"].includes(art)) werte.anzahl = 7;
     pruefen([neuesSpiel(art, werte)]);
   }
   for (const f of Object.values(HEFTE)) assert.equal(satz.pdf(pruefen(f().spiele)).subarray(0, 5).toString(), "37,80,68,70,45");
