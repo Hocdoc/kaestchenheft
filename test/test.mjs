@@ -80,7 +80,7 @@ test("Satz: Seitenzahl stimmt für jede Einstellung, kein Spiel läuft auf eine 
     if (art === "bingo") Object.assign(werte, { karten: 3, liste: true });
     if (art === "wortsuche") werte.woerter = woerter;
     if (art === "schiffe") Object.assign(werte, { s5: 1, s4: 1, s3: 1, s2: 1 });
-    if (art === "kaestchen") Object.assign(werte, { a: "M".repeat(16), b: "W".repeat(16) });
+    if (art === "kaestchen" || art === "vier") Object.assign(werte, { a: "M".repeat(16), b: "W".repeat(16) });
     pruefen([neuesSpiel(art, werte)]);
   }
   for (const f of Object.values(HEFTE)) assert.equal(satz.pdf(pruefen(f().spiele)).subarray(0, 5).toString(), "37,80,68,70,45");

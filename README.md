@@ -1,6 +1,6 @@
 # Kästchenheft
 
-Spielehefte zum Ausdrucken: Schiffe versenken, Käsekästchen, Bingo, Wortsuche und Labyrinth
+Spielehefte zum Ausdrucken: Schiffe versenken, Käsekästchen, Vier in einer Reihe, Bingo, Wortsuche und Labyrinth
 zusammenstellen und als PDF herunterladen. Rein statisch, gesetzt mit Typst im Browser.
 „Kästchenheft“ ist ein Arbeitstitel.
 

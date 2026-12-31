@@ -56,6 +56,15 @@
   teil("Gegnerische Flotte", "Versenkte Schiffe durchstreichen:", flotte(s.flotte))
 }
 
+// Namen mit Platz für den Punktestand, unter jedem Spielfeld.
+#let spielstand(s) = {
+  let name(n) = if n == "" { linie(22mm) } else { box(n) }
+  let punkte(n) = box([#name(n) #linie(9mm)])
+  if s.groesse == "klein" {
+    align(left, text(size: 9pt, stack(spacing: 1.6mm, punkte(s.a), punkte(s.b))))
+  } else { text(size: 10pt)[#punkte(s.a) #h(1fr) #punkte(s.b)] }
+}
+
 // ---------- Käsekästchen ----------
 #let punktfeld(b, h, z) = box(width: b * z, height: h * z, {
   for y in range(h + 1) {
@@ -71,14 +80,26 @@
   let (b, h, z, spalten, anzahl) = (
     klein: (5, 5, 11.5mm, 2, 6), mittel: (15, 8, 11mm, 1, 2), gross: (15, 18, 11.5mm, 1, 1),
   ).at(s.groesse)
-  let name(n) = if n == "" { linie(22mm) } else { box(n) }
-  let punkte(n) = box([#name(n) #linie(9mm)])
-  let stand = if s.groesse == "klein" {
-    align(left, text(size: 9pt, stack(spacing: 1.6mm, punkte(s.a), punkte(s.b))))
-  } else { text(size: 10pt)[#punkte(s.a) #std.h(1fr) #punkte(s.b)] }
   align(center, grid(
     columns: spalten, column-gutter: 28mm, row-gutter: 7mm,
-    ..range(anzahl).map(_ => block(width: b * z, { punktfeld(b, h, z); v(3mm, weak: true); stand }))
+    ..range(anzahl).map(_ => block(width: b * z, { punktfeld(b, h, z); v(3mm, weak: true); spielstand(s) }))
+  ))
+}
+
+// ---------- Vier in einer Reihe ----------
+#let vier(s) = {
+  kopf("Vier in einer Reihe", "Zeichnet abwechselnd Kreuz und Kreis. Wählt eine Spalte: Euer Zeichen kommt immer ins unterste freie Feld. Wer zuerst vier in einer Reihe hat, gewinnt: waagrecht, senkrecht oder schräg.")
+  let (z, spalten, anzahl) = (klein: (10mm, 2, 6), mittel: (15.5mm, 1, 2), gross: (24mm, 1, 1)).at(s.groesse)
+  align(center, grid(
+    columns: spalten, column-gutter: 28mm, row-gutter: 9mm,
+    ..range(anzahl).map(_ => block(width: 7 * z, {
+      box(width: 7 * z, height: 6 * z, {
+        place(grid(columns: (z,) * 7, rows: (z,) * 6, stroke: 0.6pt + tinte))
+        place(dy: 6 * z, line(length: 7 * z, stroke: 2pt + tinte)) // Boden
+      })
+      v(3.5mm, weak: true)
+      spielstand(s)
+    }))
   ))
 }
 
@@ -208,6 +229,6 @@
   counter(page).display()
 })
 #if "ersteSeite" in d { counter(page).update(d.ersteSeite) }
-#let vorlagen = (schiffe: schiffe, kaestchen: kaestchen, bingo: bingo, bingoliste: bingoliste, wortsuche: wortsuche, labyrinth: labyrinth)
+#let vorlagen = (schiffe: schiffe, kaestchen: kaestchen, vier: vier, bingo: bingo, bingoliste: bingoliste, wortsuche: wortsuche, labyrinth: labyrinth)
 #let alle = d.seiten.map(s => vorlagen.at(s.art)(s)) + d.loesungen.map(loesungsseite)
 #if alle.len() > 0 { alle.join(pagebreak()) } else if not d.deckblatt { align(center + horizon)[Dieses Heft ist noch leer.] }

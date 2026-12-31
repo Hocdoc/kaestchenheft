@@ -51,6 +51,17 @@ export const SPIELE = {
     ],
     erzeugen: (o) => ({ seiten: Array.from({ length: o.blaetter }, () => ({ art: "kaestchen", groesse: o.groesse, a: saeubern(o.a), b: saeubern(o.b) })) }),
   },
+  vier: {
+    name: "Vier in einer Reihe",
+    kurz: "Leere Raster für Kreuz gegen Kreis",
+    start: { groesse: "mittel", blaetter: 1, a: "", b: "" },
+    felder: [
+      auswahl("groesse", "Raster pro Blatt", [["klein", "6 kleine"], ["mittel", "2 mittlere"], ["gross", "1 großes"]]),
+      text("a", "Name, erste Person", 16), text("b", "Name, zweite Person", 16),
+      zahl("blaetter", "Blätter", 1, 10),
+    ],
+    erzeugen: (o) => ({ seiten: Array.from({ length: o.blaetter }, () => ({ art: "vier", groesse: o.groesse, a: saeubern(o.a), b: saeubern(o.b) })) }),
+  },
   bingo: {
     name: "Bingo",
     kurz: "Bis zu 60 Karten, jede anders gemischt",

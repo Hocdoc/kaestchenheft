@@ -186,6 +186,7 @@ function vorlagenWahl(def, spiel) {
 const SYMBOLE = {
   schiffe: '<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/><path d="M4.5 12h15" stroke-width="4" stroke-linecap="round"/>',
   kaestchen: '<path d="M4 4h8v8H4zM12 12h8M12 12v8"/><g fill="currentColor"><circle cx="4" cy="4" r="1.8"/><circle cx="12" cy="4" r="1.8"/><circle cx="20" cy="4" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="20" cy="12" r="1.8"/><circle cx="4" cy="20" r="1.8"/><circle cx="12" cy="20" r="1.8"/><circle cx="20" cy="20" r="1.8"/></g>',
+  vier: '<path d="M3 3v18h18V3M9 3v18M15 3v18M3 9h18M3 15h18"/><g fill="currentColor"><circle cx="6" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="18" r="1.8"/></g>',
   bingo: '<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/><path d="m4.5 4.5 15 15" stroke-width="2.6" stroke-linecap="round"/>',
   wortsuche: '<path d="M4 8h1M9.500 8h1M15 8h1M20 8h0M4 16h1M9.500 16h1M15 16h1M20 16h0" stroke-width="2.6" stroke-linecap="round"/><rect x="1.500" y="4.500" width="18" height="7" rx="3.500"/>',
   labyrinth: '<path d="M7 3h14v18M17 21H3V3M7 3v10h6V7h4v10H7" stroke-linecap="round"/>',
